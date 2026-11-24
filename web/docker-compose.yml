@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: taller-gemini-web
+    container_name: taller-gemini-web
+    env_file: .env
+    environment:
+      - SCRIPT_DIR=/app/script
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # Código de la web (editable en directo)
+      - ./:/app/web
+      # Código del compañero, solo lectura (se usa gmail_service.py)
+      - ../script/src:/app/script/src:ro
+      # token.json de Gmail, solo lectura
+      - ../script/config:/app/script/config:ro

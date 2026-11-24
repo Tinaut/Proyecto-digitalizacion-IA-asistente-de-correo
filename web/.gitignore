@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+# Permisos de Gmail, claves de los alumnos y paquetes generados
+tokens/
+paquetes/alumnos.conf
+dist/

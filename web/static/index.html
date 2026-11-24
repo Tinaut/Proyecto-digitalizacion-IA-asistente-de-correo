@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini en tu correo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <h1>Gemini en tu correo</h1>
+      <p class="subtitulo">Taller de Digitalización · Integrar IA en una aplicación web</p>
+    </div>
+    <div class="estados">
+      <span id="estado-gemini" class="pastilla">Gemini: comprobando…</span>
+      <span id="estado-gmail" class="pastilla">Gmail: comprobando…</span>
+    </div>
+  </header>
+
+  <nav class="pestanas" role="tablist">
+    <button class="pestana activa" data-panel="laboratorio" role="tab">🧪 Laboratorio</button>
+    <button class="pestana" data-panel="bandeja" role="tab">📥 Bandeja del taller</button>
+    <button class="pestana" data-panel="banco" role="tab">📊 Reglas vs IA</button>
+  </nav>
+
+  <div id="aviso-global" class="aviso error oculto"></div>
+
+  <!-- ============ LABORATORIO ============ -->
+  <main id="laboratorio" class="panel activo">
+    <section class="tarjeta config">
+      <h2>Configuración</h2>
+
+      <label class="etiqueta">Tarea</label>
+      <div class="segmentado" id="tarea">
+        <button data-tarea="clasificar" class="activo">Clasificar</button>
+        <button data-tarea="responder">Escribir respuesta</button>
+        <button data-tarea="libre">Prompt libre</button>
+      </div>
+      <p class="ayuda" id="ayuda-tarea"></p>
+
+      <div id="bloque-ejemplo">
+        <label class="etiqueta" for="ejemplo">Correo de ejemplo</label>
+        <select id="ejemplo"><option value="">— Escribe o pega tu propio correo —</option></select>
+      </div>
+
+      <label class="etiqueta" for="texto" id="etiqueta-texto">Correo</label>
+      <textarea id="texto" rows="9" placeholder="Pega aquí el texto de un correo inventado…"></textarea>
+
+      <label class="etiqueta" for="modelo">Modelo</label>
+      <select id="modelo"></select>
+
+      <label class="etiqueta" for="temperatura">Temperatura <b id="valor-temperatura">0.2</b></label>
+      <input type="range" id="temperatura" min="0" max="2" step="0.1" value="0.2">
+      <div class="escala"><span>0 · estable</span><span>2 · muy variada</span></div>
+
+      <label class="etiqueta" for="topp">Top P <b id="valor-topp">0.95</b></label>
+      <input type="range" id="topp" min="0.05" max="1" step="0.05" value="0.95">
+      <div class="escala"><span>0.05 · solo lo más probable</span><span>1 · todas las opciones</span></div>
+
+      <label class="etiqueta" for="repeticiones">Repetir la misma petición</label>
+      <select id="repeticiones">
+        <option value="1">1 vez</option>
+        <option value="2">2 veces</option>
+        <option value="3">3 veces (para comparar)</option>
+      </select>
+
+      <button id="ejecutar" class="boton principal">Ejecutar ▶</button>
+    </section>
+
+    <section class="tarjeta resultados">
+      <div class="fila-titulo">
+        <h2>Resultados</h2>
+        <button id="limpiar" class="boton secundario">Limpiar</button>
+      </div>
+      <div id="lista-resultados">
+        <p class="vacio">Elige un correo de ejemplo y pulsa <b>Ejecutar</b>.<br>
+          Prueba lo mismo con temperatura 0 y con temperatura 1, repitiendo 3 veces.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ BANDEJA ============ -->
+  <main id="bandeja" class="panel">
+    <section id="bandeja-desactivada" class="tarjeta oculto">
+      <h2>🔒 Bandeja desactivada en este equipo</h2>
+      <p>Esta pestaña lee tu cuenta de Gmail del taller, pero en este equipo no está el permiso
+        (<code>script/config/token.json</code>).</p>
+      <p>Avisa a los ponentes. Mientras, puedes usar el <b>Laboratorio</b> y <b>Reglas vs IA</b>.</p>
+    </section>
+
+    <section id="bandeja-activa" class="oculto">
+      <div class="tarjeta barra">
+        <div>
+          <h2>Correos no leídos de la cuenta del taller</h2>
+          <p class="ayuda">Solo lectura: no se marcan como leídos, no se etiquetan y no se envía nada.
+            Modelo: el elegido en el Laboratorio · temperatura 0.2 para clasificar.</p>
+        </div>
+        <div class="acciones">
+          <button id="cargar-bandeja" class="boton secundario">↻ Cargar correos</button>
+          <button id="analizar-todos" class="boton principal">Analizar todos</button>
+        </div>
+      </div>
+      <div id="marcador-bandeja" class="marcador"></div>
+      <div id="lista-bandeja"></div>
+    </section>
+  </main>
+
+  <!-- ============ BANCO DE PRUEBAS ============ -->
+  <main id="banco" class="panel">
+    <section class="tarjeta barra">
+      <div>
+        <h2>Reglas (sin IA) frente a Gemini</h2>
+        <p class="ayuda">Las <b>reglas</b> buscan palabras clave en el correo, como haría un <code>if</code>.
+          <b>Gemini</b> lee el correo entero (usa el modelo y la temperatura del Laboratorio).<br>
+          <i>Ejemplo didáctico: reglas sencillas y correos inventados por nosotros, no una medición general.</i></p>
+      </div>
+      <div class="acciones">
+        <button id="evaluar-gemini" class="boton principal">Evaluar Gemini</button>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Reglas · edítalas y pulsa «Probar mis reglas»</h2>
+      <p class="ayuda">Palabras separadas por comas. Se comprueban de arriba abajo: la primera categoría con alguna
+        palabra en el correo es la elegida. Los cambios solo duran hasta que recargas la página y también se aplican en el Laboratorio.</p>
+      <div id="editor-reglas" class="editor-reglas"></div>
+      <p class="ayuda">Si no coincide ninguna → <span id="regla-defecto"></span></p>
+      <div class="acciones">
+        <button id="probar-reglas" class="boton principal">Probar mis reglas</button>
+        <button id="restaurar-reglas" class="boton secundario">Restaurar originales</button>
+      </div>
+    </section>
+
+    <div class="marcador grande">
+      <div class="caja-marcador"><span>Reglas (sin IA)</span><b id="marcador-reglas">– / –</b></div>
+      <div class="caja-marcador ia"><span>Gemini</span><b id="marcador-gemini">– / –</b></div>
+    </div>
+    <section class="tarjeta">
+      <table class="tabla">
+        <thead><tr><th>Correo</th><th>Esperado</th><th>Reglas</th><th>Gemini</th></tr></thead>
+        <tbody id="tabla-banco"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

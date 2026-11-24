@@ -1,0 +1,14 @@
+# Herramientas de preparación (no es la web). Se usa desde obtener_token.sh
+services:
+  token:
+    build: .
+    image: taller-gemini-web
+    entrypoint: ["python", "herramientas/obtener_token.py"]
+    environment:
+      - SCRIPT_DIR=/app/script
+      - PYTHONDONTWRITEBYTECODE=1
+    ports:
+      - "127.0.0.1:8085:8085"
+    volumes:
+      - ./:/app/web
+      - ../script/config:/app/script/config:ro

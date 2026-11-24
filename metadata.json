@@ -1,0 +1,6 @@
+{
+  "name": "Gmail AI Assistant & Classifier",
+  "description": "Automatización y panel web con Gemini para clasificar correos de Gmail y redactar respuestas inteligentes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

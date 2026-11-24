@@ -1,0 +1,11 @@
+# Copia este archivo como alumnos.conf (en esta misma carpeta) y rellénalo.
+# Una línea por alumno:   nombre;clave_de_gemini
+#
+# - nombre: el mismo que usaste en  bash obtener_token.sh NOMBRE
+# - clave:  la clave de Gemini creada en AI Studio CON LA CUENTA DEL TALLER de ese alumno
+#
+# alumnos.conf NO se sube a GitHub (está en .gitignore).
+
+alumno1;PEGA_AQUI_LA_CLAVE_DE_ALUMNO1
+alumno2;PEGA_AQUI_LA_CLAVE_DE_ALUMNO2
+alumno3;PEGA_AQUI_LA_CLAVE_DE_ALUMNO3
